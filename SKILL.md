@@ -420,3 +420,4 @@ Read only when the task requires it. Do not load both at once.
 |------|-----------|
 | [references/templates.md](references/templates.md) | You need the full template structure for any tool category |
 | [references/patterns.md](references/patterns.md) | User pastes a bad prompt to fix, or you need the complete 35-pattern reference |
+| [references/free-llm-apis.md](references/free-llm-apis.md) | User asks which free LLM API to use, needs a base URL or key page, or targets a free-tier model |
