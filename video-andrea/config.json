@@ -1,0 +1,28 @@
+{
+  "prenom": "Andréa",
+  "annee_arrivee": 2020,
+  "annee_depart": 2026,
+  "intro_sous_titre": "6 ans chez BDO. Et maintenant, l'aventure continue.",
+  "frise": [
+    ["2020", "Premier jour. Premier badge. Premier café de la machine."],
+    ["2021", "Les clôtures s'enchaînent. Le café aussi."],
+    ["2022", "Maîtrise totale du lettrage (ou presque)."],
+    ["2023", "Le 15 mai n'a plus aucun secret."],
+    ["2024", "Référente officielle des « tu peux jeter un œil ? »"],
+    ["2025", "Légende du open space."],
+    ["2026", "Départ vers de nouvelles aventures."]
+  ],
+  "legendes_photos": [
+    "Andréa en période de clôture",
+    "Quand le FEC ne passe pas au premier essai",
+    "Le 15 mai, 23h58",
+    "Andréa découvre une écriture sans libellé",
+    "Pause café stratégique"
+  ],
+  "messages": [
+    ["L'équipe", "Merci pour ta bonne humeur, même en pleine liasse."],
+    ["Ramesh", "Tu vas nous manquer. Vraiment."]
+  ],
+  "outro": "Bon vent Andréa !",
+  "signature": "Toute l'équipe BDO"
+}
