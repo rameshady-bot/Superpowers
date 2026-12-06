@@ -37,21 +37,28 @@ def couper(d, txt, f, largeur):
     return lignes + [cur]
 
 # ---------- scènes : chacune renvoie (durée_s, fonction(t) -> Image) ----------
+PORTRAIT = MASQUE = None
+if (ICI / "portrait.jpg").exists():
+    PORTRAIT = ImageOps.fit(ImageOps.exif_transpose(Image.open(ICI / "portrait.jpg")).convert("RGB"), (300, 300), Image.LANCZOS)
+    MASQUE = Image.new("L", (300, 300), 0); ImageDraw.Draw(MASQUE).ellipse([0, 0, 299, 299], fill=255)
+
 def scene_intro():
-    f1, f2, f3 = police(170), police(70), police(46, False)
+    f1, f2, f3 = police(150), police(64), police(46, False)
     def rend(t):
         im = Image.new("RGB", (W, H), ROUGE); d = ImageDraw.Draw(im)
         a = ease(t / 1.0); dy = int(60 * (1 - a))
-        texte_centre(d, 300 + dy, CFG["prenom"], f1, BLANC, a, ROUGE)
+        if PORTRAIT is not None:
+            im.paste(Image.blend(Image.new("RGB", PORTRAIT.size, ROUGE), PORTRAIT, a), ((W - 300) // 2, 30), MASQUE)
+        texte_centre(d, 360 + dy, CFG["prenom"], f1, BLANC, a, ROUGE)
         b = ease((t - 0.8) / 0.8)
-        texte_centre(d, 520, f'{CFG["annee_arrivee"]}  →  {CFG["annee_depart"]}', f2, BLANC, b, ROUGE)
+        texte_centre(d, 570, f'{CFG["annee_arrivee"]}  →  {CFG["annee_depart"]}', f2, BLANC, b, ROUGE)
         c = ease((t - 1.6) / 0.8)
-        texte_centre(d, 660, CFG["intro_sous_titre"], f3, BLANC, c, ROUGE)
+        texte_centre(d, 700, CFG["intro_sous_titre"], f3, BLANC, c, ROUGE)
         return im
     return 5.0, rend
 
 def scene_frise():
-    items, fy, ft = CFG["frise"], police(64), police(38, False)
+    items, fy, ft = CFG["frise"], police(60), police(40, False)
     pas = 1.6; duree = pas * len(items) + 1.5
     x0, x1, yl = 160, W - 160, 420
     def rend(t):
@@ -80,16 +87,16 @@ def scene_photo(chemin, legende, idx):
     fl = police(54)
     if chemin:
         src = ImageOps.exif_transpose(Image.open(chemin)).convert("RGB")
-        base = ImageOps.fit(src, (int(W * 1.12), int(H * 1.12)), Image.LANCZOS)
-        flou = src.copy(); flou = ImageOps.fit(flou, (W, H))
-    duree = 4.5
+        from PIL import ImageFilter, ImageEnhance
+        fond = ImageEnhance.Brightness(ImageOps.fit(src, (W, H)).filter(ImageFilter.GaussianBlur(40))).enhance(0.6)
+        r = min(W * 0.94 / src.width, H * 0.94 / src.height)
+        net = src.resize((int(src.width * r), int(src.height * r)), Image.LANCZOS)
+    duree = 5.5
     def rend(t):
         if chemin:
-            z = 1.0 + 0.08 * (t / duree)  # zoom lent
-            cw, ch = int(base.width / z / 1.12 * 1.0), int(base.height / z / 1.12)
-            sens = 1 if idx % 2 else -1
-            ox = (base.width - cw) / 2 + sens * 40 * (t / duree); oy = (base.height - ch) / 2
-            im = base.crop((int(ox), int(oy), int(ox) + cw, int(oy) + ch)).resize((W, H), Image.LANCZOS)
+            z = 1.0 + 0.05 * ease(t / duree)  # zoom lent, image entière
+            ph = net.resize((int(net.width * z), int(net.height * z)), Image.BILINEAR)
+            im = fond.copy(); im.paste(ph, ((W - ph.width) // 2, (H - ph.height) // 2))
         else:
             im = Image.new("RGB", (W, H), GRIS); d0 = ImageDraw.Draw(im)
             d0.rectangle([360, 140, W - 360, H - 260], outline=ROUGE, width=8)
