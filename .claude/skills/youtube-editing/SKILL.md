@@ -156,4 +156,4 @@ Then give them the file (`open video-agent/edits/youtube-<slug>/output/youtube-<
 
 Everything is at the top of `scripts/youtube.mjs`: `LOOK` (background color, corner radius, shadow strength, length of a change) and `VIEWS` (where each card sits in each view, in 1920x1080 pixels). Change it there only if they ask.
 
-Captions, motion design on the talking parts, music, thumbnails and titles are not in this free mode: they are in the paid version (`/pourquoi-acheter-editing-ia-pro`). Shorts from this video: `/clips`.
+Captions, motion design on the talking parts, music, thumbnails and titles are not in this mode. Shorts from this video: `/clips`.
