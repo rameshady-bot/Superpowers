@@ -148,7 +148,7 @@ def main():
     sortie = ICI / "depart_andrea.mp4"; musique = ICI / "musique.mp3"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     if musique.exists():
-        cmd += ["-i", str(musique), "-af", f"afade=t=out:st={total - 3:.2f}:d=3", "-shortest", "-c:a", "aac"]
+        cmd += ["-i", str(musique), "-af", f"volume=0.8,afade=t=out:st={total - 3:.2f}:d=3", "-shortest", "-c:a", "aac", "-b:a", "192k"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium", str(sortie)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     precedente = None; trans = int(0.4 * FPS)
